@@ -81,7 +81,7 @@ code,pre,kbd,.mono{font:12px/1.6 ui-monospace,"SFMono-Regular",Menlo,monospace;f
 #crumb{display:flex;gap:11px;align-items:center;font-size:14px;white-space:nowrap;min-width:0;font-weight:530;margin-right:auto;overflow:hidden}
 #crumb a{color:var(--muted);font-weight:430}#crumb a:hover{color:var(--fg)}
 #crumb svg{color:var(--muted);opacity:.64}
-#search{border:1px solid var(--line);display:flex;align-items:center;gap:8px;border-radius:9px;padding:0 9px 0 11px;height:35px;width:clamp(200px,18vw,292px);color:var(--muted);font-size:13px;flex:none;margin-right:6px;background:var(--sidebar)}
+#search{border:1px solid var(--line);display:flex;align-items:center;gap:8px;border-radius:9px;padding:0 9px 0 11px;height:35px;width:clamp(200px,18vw,292px);min-width:max-content;white-space:nowrap;color:var(--muted);font-size:13px;flex:none;margin-right:6px;background:var(--sidebar)}
 #search:hover{border-color:var(--muted)}kbd{display:inline-block;font-size:11px;letter-spacing:.02em;margin-left:auto;background:var(--bg);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
 .ink{display:block;width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 1.2px var(--fg)}
 #appearance{position:fixed;right:22px;top:58px;z-index:12;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 36px #0001;width:min(310px,calc(100vw - 44px))}
@@ -177,7 +177,7 @@ body:has(.expanded),body:has(dialog[open]){overflow:hidden}
  .deckColors summary{gap:0;width:40px;min-height:44px;justify-content:center;font-size:0}
  .deckColors .swatches{right:4px;max-width:calc(100% - 8px);gap:1px;padding-inline:7px}
  .deckColors .swatches button{flex-shrink:1;min-width:26px}
- .deck .ibox,#bar .ibox,#search{width:40px;min-height:44px}
+ .deck .ibox,#bar .ibox{width:40px;min-height:44px}
  #bar{gap:1px}
 }
 .deck .ibox{color:var(--muted)}
@@ -246,6 +246,10 @@ body.fold #side{display:none}body.fold #page{margin-left:0}
  #bar{gap:4px;padding:0 14px 0 19px}
  .cardtitle small{font-size:11px}.foot{gap:12px}.foot span{flex-basis:100%}
 }
+@media(pointer:coarse){
+ #search kbd{display:none}
+ #search,#bar .ibox{min-height:44px;min-width:44px}
+}
 @media(max-width:560px){
  :root{--pad:17px}
  #exit-search{min-width:44px;min-height:44px;text-align:center}
@@ -272,7 +276,10 @@ body.fold #side{display:none}body.fold #page{margin-left:0}
  .linkrow{flex-wrap:wrap;gap:5px}.linkrow code{width:100%}.linkrow{font-size:14px}.seg button{padding:7px 9px}
  #content{padding-top:22px}.srcbar{flex-wrap:wrap}.foot{font-size:12px}
 }
-@media(max-width:380px){.hero h1{font-size:26px}.thumbnail{height:128px}.seg button{font-size:13px}}
+@media(max-width:380px){
+ #bar{gap:2px}.vr{display:none}
+ .hero h1{font-size:26px}.thumbnail{height:128px}.seg button{font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style>
@@ -3471,7 +3478,7 @@ function mount(p){
  const stop=demos[p.id](node); if(typeof stop==='function')dispose=stop;
 }
 function detail(el,p,sub){
- const label=['交互示例',guide?'使用规范':'设计要点'],modes=['','spec'];
+ const label=['交互示例','使用规范'],modes=['','spec'];
  if(guide){label.push(guide.codeLabel);modes.push('code')}
  let active=Math.max(0,modes.indexOf(sub));
  const spec=`${section('设计要点')}<div class="factGrid">${p.facts.map(t=>{const [k,v]=t.split('|');return `<div><strong>${k}</strong>${v}</div>`}).join('')}</div>
