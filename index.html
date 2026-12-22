@@ -422,7 +422,9 @@ dialog.wheel-panel::backdrop{background:transparent;backdrop-filter:none;touch-a
 .qf-demo button:not(:disabled):active,.qf-demo a:active{opacity:.65}
 .qf-demo svg{vertical-align:middle;display:inline-block;flex:none}
 .qf-group{position:relative;border-radius:20px;background:var(--card);color:var(--fg)}
-.qf-group+.qf-caption{margin-top:25px}
+.qf-group+.qf-caption,.qf-setting-list>[data-health-note][hidden]+.qf-caption{margin-top:25px}
+.qf-setting-list>[data-health-note]:not([hidden]){display:block;margin:8px 17px 25px;color:var(--muted);font-size:13px}
+.qf-settings [data-act=health]{flex-wrap:nowrap}
 .qf-caption{display:flex;align-items:baseline;margin:0 17px 8px;color:var(--muted);font-size:15px;font-weight:600}
 .qf-caption a{display:inline-flex;align-items:center;gap:4px;margin-left:auto;position:relative}
 .qf-caption a::after{position:absolute;content:'';inset:-9px 0}
@@ -452,21 +454,26 @@ dialog.wheel-panel::backdrop{background:transparent;backdrop-filter:none;touch-a
 .qf-line>span:first-child,.qf-dim{color:var(--muted)}
 .qf-line button{color:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0}
 .qf-line button span,.qf-line .time-chip{background:var(--qf-fill);padding:4px 10px;border-radius:50px;font-variant-numeric:tabular-nums;min-height:34px;display:inline-flex;align-items:center;border:0}
-/* 设置列表决定预览高度，提醒页在同一区域内滚动。 */
-.qf-reminder{contain:size;overflow:auto;scroll-padding-top:44px}
-.qf-demo .qf-reminder button:focus-visible{outline-offset:-2px}
-.qf-reminder-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:16px;position:sticky;top:0;z-index:1;background:var(--stage)}
-.qf-reminder-head strong{font-weight:600}
-.qf-reminder-head button{display:flex;gap:4px;align-items:center;min-height:44px;justify-self:start}
-.qf-reminder-head svg{transform:rotate(180deg)}
-.qf-reminder small{display:block;color:var(--muted);font-size:13px;margin:8px 17px 24px}
+/* 设置与二级页共享同一滚动区域大小。 */
+.qf-setting-list{max-height:480px;overflow:auto}
+.qf-settings .qf-row [data-pro]{font-size:12px;color:var(--muted)}
+.qf-detail .qf-group+.qf-group{margin-top:25px}
+.qf-about-brand,.qf-about-brand+small{text-align:center}
+.qf-about-brand{padding-top:12px}
+.qf-detail{contain:size;overflow:auto;scroll-padding-top:44px}
+.qf-settings :is(button,a):focus-visible{outline-offset:-2px}
+.qf-detail-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:16px;position:sticky;top:0;z-index:1;background:var(--stage)}
+.qf-detail-head strong{font-weight:600}
+.qf-detail-head button{display:flex;gap:4px;align-items:center;min-height:44px;justify-self:start}
+.qf-detail-head svg{transform:rotate(180deg)}
+.qf-detail [data-panel]>small{display:block;color:var(--muted);font-size:13px;margin:8px 17px 24px}
 .qf-days button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:49px;padding:8px 17px;position:relative}
 .qf-days button+button::before{content:'';position:absolute;inset:0 0 auto 17px;height:1px;background:var(--line)}
 .qf-days button[aria-pressed=false] svg{visibility:hidden}
-.qf-reminder dialog:not(.wheel-panel){background:var(--card);color:var(--fg);text-align:center;max-width:min(290px,90vw);padding:20px 0 0;border:none;border-radius:20px;box-shadow:0 12px 40px #0002}
-.qf-reminder dialog:not(.wheel-panel)::backdrop{background:#0005}
-.qf-reminder dialog:not(.wheel-panel) p{font-size:14px;margin:6px 18px 16px}
-.qf-reminder dialog:not(.wheel-panel) button{border-top:1px solid var(--line);min-height:44px;width:100%;font-weight:600}
+.qf-detail dialog:not(.wheel-panel){background:var(--card);color:var(--fg);text-align:center;max-width:min(290px,90vw);padding:20px 0 0;border:none;border-radius:20px;box-shadow:0 12px 40px #0002}
+.qf-detail dialog:not(.wheel-panel)::backdrop{background:#0005}
+.qf-detail dialog:not(.wheel-panel) p{font-size:14px;margin:6px 18px 16px}
+.qf-detail dialog:not(.wheel-panel) button{border-top:1px solid var(--line);min-height:44px;width:100%;font-weight:600}
 .qf-demo [hidden]{display:none}
 /* 切换时共用网格位置，由当前宽度下最高的状态撑开。非活动内容不接收焦点。 */
 .qf-stack{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -606,7 +613,8 @@ dialog.wheel-panel::backdrop{background:transparent;backdrop-filter:none;touch-a
 .qw-root .qw-heading{display:flex;align-items:baseline;justify-content:space-between;font-size:17px;font-weight:600;margin:32px 0 16px}
 .qw-root .qw-add{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--muted)}
 /* 独立示例给两天历史留位，新增的日期只在列表内滚动。 */
-.qw-root.qw-weight{display:flex;flex-direction:column;block-size:28em}
+.qw-root.qw-weight{display:flex;flex-direction:column;block-size:28em;container-type:inline-size}
+@container (max-width:320px){.qw-weight .qw-box{padding-inline:12px}}
 .qw-weight .qw-history{flex:1;overflow-y:auto}
 .qw-weight .qw-empty{margin-block:auto}
 .qw-weight .qw-day{font-size:13px}
@@ -664,7 +672,10 @@ dialog.wheel-panel::backdrop{background:transparent;backdrop-filter:none;touch-a
 .qw-recent b{font-size:22px;font-weight:600;line-height:1.25}
 .qw-charts .qw-plot{height:160px;position:relative;margin:24px 36px 24px 0;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 /* 三种图表共用同一内容区，气泡可在绘图区上方展开。 */
-.qw-charts .qw-body{display:flex;flex-direction:column;min-block-size:21em}
+.qw-charts .qw-body{display:flex;flex-direction:column;min-block-size:27em}
+.qw-changes{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.qw-changes>div{display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.qw-changes strong{font-size:15px;font-weight:600}
 .qw-body>.qw-recent:last-child,.qw-body>.qw-row+.qw-empty{margin-block:auto;text-align:center}
 .qw-plot .qw-axis{position:absolute;left:calc(100% + 8px);line-height:1;transform:translateY(-50%);font-size:11px;color:var(--muted)}
 .qw-plot .qw-grid{height:1px;position:absolute;left:0;right:0;background:var(--line)}
@@ -1294,7 +1305,7 @@ reduced.addEventListener('change', applyMotionPreference);
 </script>
 <script>
 'use strict';
-const data={"art":{"BrandWordmarkZhHans":"\u003csvg width=\"190\" height=\"94\" viewBox=\"0 0 190 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n\u003cg clip-path=\"url(#clip0_27_23)\">\n\u003cpath d=\"M61.3 46.8V40.7V30.7L61.2 15.4C71.3 14.7 80.5 12.6 88.9 9.19999L83.9 0.599991C75.2 4.49999 64.5 6.7 51.9 7.2V46.8C51.6 64.5 48.6 78.3 43 88.1L51.9 92.4C57.9 82.2 61 67 61.3 46.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M90.6 40.7V30.7H71.4V40.7V93.5H81.4V40.7H90.6Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M12.1 31.5H25.4V0.999992H35V31.5H47.1V40.8H35V42.3C39.4 46.2 43.8 50.5 48.3 55.3L42.7 63.6C39.7 58.6 37.2 54.4 35 51.2V67.5H25.4V51.9C22.2 57.5 18.3 62.7 13.7 67.5L9.6 57.4C16.4 52.4 21.4 46.9 24.8 40.8H12.1V31.5ZM39.9 6.99999L48.2 7.99999C47.6 15.4 46.3 21.9 44.3 27.6L36.6 25.2C38.4 19.8 39.5 13.8 39.9 6.99999ZM19.1 7.89999C20.6 13.3 22 19.4 23.4 26.4L15.5 28.3C14.2 22.2 12.6 16.3 10.8 10.7L19.1 7.89999Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M9.4 5.39999H0.299999V67.5078H9.4V5.39999Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M41.9 77.2H9.4H0.299999V86.7H41.9V77.2Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M131.9 7.49999V82.9H121.9V76.9H111V85.3H100.8V7.49999H131.9ZM111 67.2H121.9V46.5H111V67.2ZM111 36.8H121.9V17H111V36.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M150.8 92.4H168.7C175.5 92.4 179 88.9 179 81.9V28.2H189.8V18.1H179V1.7H168.4V18.1V28.2V79.3C168.4 81.7 167.2 82.9 165 82.9C159.8 82.9 154.3 82.7 148.5 82.3L150.8 92.4Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M147.2 37.8C153.2 47.2 157.9 55.3 161.1 62.2L152.4 68.2C149 60.8 144.4 52.4 138.6 43.2L147.2 37.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M135.6 18.1V28.2H158.4V18.1H135.6Z\" fill=\"currentColor\"/>\n\u003c/g>\n\u003cdefs>\n\u003cclipPath id=\"clip0_27_23\">\n\u003crect width=\"190\" height=\"94\" fill=\"white\"/>\n\u003c/clipPath>\n\u003c/defs>\n\u003c/svg>","BrandWordmarkZhHant":"\u003csvg width=\"190\" height=\"93\" viewBox=\"0 0 190 93\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n\u003cg clip-path=\"url(#clip0_37_21695)\">\n\u003cpath d=\"M136.8 47.6184V57.3184H157.918V47.6184H136.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M146 59.3184C150.9 65.0184 154.7 69.9184 157.5 74.1184L149.2 79.9184C146.4 75.3184 142.6 70.1184 137.8 64.4184L146 59.3184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M167.9 40.9184V47.6184V57.3184V78.2184C167.9 81.6184 166.7 83.4184 164.5 83.4184C161.1 83.4184 157.5 83.1184 153.8 82.7184L156 92.5184H168C174.7 92.5184 178.1 88.5184 178.1 80.6184V57.3184H188.7V47.6184H178.1V40.9184H167.9Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M157.1 1.31839H167.2V10.4184H184.4V19.9184H167.2V28.6184H189.7V38.2184H134.5V28.6184H157.1V19.9184H139.4V10.4184H157.1V1.31839ZM131.1 7.31839V82.7184H121.3V76.6184H110.8V85.1184H100.8V7.31839H131.1ZM110.8 67.0184H121.3V46.3184H110.8V67.0184ZM110.8 36.9184H121.3V16.8184H110.8V36.9184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M89.9 9.61839L85.4 1.31839C77 5.61839 67.4 7.91839 56.6 8.31839V56.0184C56.4 63.6184 55.5 70.4184 54.1 76.3184L53.8 77.5184C52.9 80.5184 51.8 83.3184 50.6 85.8184L57.3 92.9184C62.4 83.7184 65.1 71.4184 65.5 56.0184V41.4184V32.4184V15.9184C74.5 15.1184 82.6 13.0184 89.9 9.61839Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M90.5 41.4184V32.4184H73.6V41.4184V92.8184H82.8V41.4184H90.5Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M51.6 20.3184C52.5 24.2184 53.3 28.7184 54 33.7184L48.6 35.0184C48.4 33.8184 48.3 32.8184 48.1 31.8184C43.1 32.8184 38.6 33.7184 34.5 34.3184L33.2 28.7184C35.2 27.4184 37.7 24.2184 40.7 19.1184C38.1 19.6184 35.4 20.1184 32.6 20.6184L30.9 14.9184C31.9 14.4184 32.8 13.6184 33.5 12.4184C35.5 8.81839 37.2 4.91838 38.6 0.718384L44.9 3.01838C42.9 7.51839 40.8 11.3184 38.8 14.4184L44 13.2184L47.1 7.01839L53.3 9.31839C48.6 18.1184 44.8 24.2184 41.8 27.7184C43.5 27.4184 45.3 27.1184 47.3 26.8184C46.9 25.1184 46.6 23.5184 46.3 22.0184L51.6 20.3184ZM29.5 21.0184C30.4 24.8184 31.2 29.2184 31.9 34.1184L26.6 35.4184L26.2 32.6184C21.2 33.7184 16.6 34.6184 12.5 35.3184L11.3 29.9184C13.3 28.5184 15.8 25.3184 18.8 20.1184C16.5 20.5184 14.2 20.8184 11.9 21.2184L10.4 15.7184C11.4 15.3184 12.2 14.5184 12.9 13.3184C14.8 9.41838 16.4 5.21839 17.7 0.718384L23.8 3.01838C21.8 7.91839 19.9 12.0184 17.9 15.3184C19.2 15.1184 20.5 14.8184 21.8 14.6184C22.9 12.4184 24.1 9.91838 25.4 7.31838L31.5 9.71839C26.8 18.6184 22.9 24.9184 19.9 28.6184C21.6 28.2184 23.4 27.8184 25.4 27.4184C25.1 25.7184 24.8 24.1184 24.6 22.6184L29.5 21.0184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M9.9 2.9184H0.900002V71.4705H9.9V44.7184H53.1V36.5184H9.9V2.9184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M49.5 81.4184H9.9H0.900002V90.0184H49.5V81.4184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M23.7998 47.5186C21.8998 52.1185 20 56.0188 18 59.2188C19.4 59.0188 20.8002 58.718 22.2002 58.418C23.2001 56.3181 24.3005 54.1182 25.4004 51.8184L31.5 54.1182C27.4375 61.8199 24.0173 67.5862 21.2441 71.4199H14.1973C15.6348 69.6399 17.2695 67.2064 19.0996 64.1182C16.6998 64.4181 14.3002 64.8188 11.9004 65.2188L10.4004 59.6182C11.4002 59.2181 12.2005 58.4182 12.9004 57.3184C14.8003 53.5184 16.4002 49.5181 17.7002 45.1182L23.7998 47.5186ZM29.5 65.5186C29.9371 67.3639 30.3502 69.3273 30.7402 71.4199H25.3652C25.1096 69.8902 24.8552 68.3816 24.5996 67.0186L29.5 65.5186ZM44.9004 47.418C42.9004 51.918 40.7998 55.7184 38.7998 58.8184C40.4998 58.4184 42.2004 58.1188 43.9004 57.7188C44.9004 55.7187 45.9996 53.618 47.0996 51.418L53.2998 53.7188C48.8983 61.9598 45.2859 67.8326 42.3809 71.4199H35.1807C36.78 69.6772 38.6201 67.0547 40.7002 63.5186C38.1002 64.1186 35.3996 64.6182 32.5996 65.1182L30.9004 59.3184C31.9003 58.8183 32.8001 58.0178 33.5 56.918C35.5999 53.3181 37.4004 49.318 38.9004 45.1182L44.9004 47.418ZM51.5996 64.8184C52.208 66.8261 52.7408 69.0194 53.2236 71.4199H45.9131C46.4349 71.3251 46.9639 71.2254 47.5 71.1182L46.2998 66.418L51.5996 64.8184Z\" fill=\"currentColor\"/>\n\u003c/g>\n\u003cdefs>\n\u003cclipPath id=\"clip0_37_21695\">\n\u003crect width=\"190\" height=\"93\" fill=\"white\"/>\n\u003c/clipPath>\n\u003c/defs>\n\u003c/svg>","FastingPhaseDecline":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M3.7 5.2v13.6h16.6\"/>\n    \u003cpath d=\"M7.1 7.6c3.1 0 4 3.5 6.2 5.1 1.7 1.2 3.8 1.6 6.8 1.6\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseHourglass":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M5.1 3.9h13.8M5.1 20.1h13.8\"/>\n    \u003cpath d=\"M6.6 3.9v2.5c0 2.5 2.7 4.2 5.4 5.6-2.7 1.4-5.4 3.1-5.4 5.6v2.5m10.8-16.2v2.5c0 2.5-2.7 4.2-5.4 5.6 2.7 1.4 5.4 3.1 5.4 5.6v2.5\"/>\n    \u003cpath d=\"m9.6 17.3 2.4-1.7 2.4 1.7\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseKetones":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"m7.1 14.1 2.7-4.6m3.1-.4 3.6 4.2\"/>\n    \u003ccircle cx=\"5.9\" cy=\"16.2\" r=\"2.4\"/>\n    \u003ccircle cx=\"11\" cy=\"7.4\" r=\"2.4\"/>\n    \u003ccircle cx=\"18.1\" cy=\"15.2\" r=\"2.4\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseLipid":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M12 3.2c2.7 4.2 6.8 7.7 6.8 11.2a6.8 6.8 0 0 1-13.6 0C5.2 10.9 9.3 7.4 12 3.2Z\"/>\n    \u003cpath d=\"M5.2 14.4c2.3-1.3 4.5-1.3 6.8 0s4.5 1.3 6.8 0\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseLiver":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M3.2 15.8c0-5.2 2.7-9.6 7.2-9.6 2 0 3.2.9 5.3.9 1.8 0 3.4-.5 5.1-1.1-.2 2.7-1.5 4.9-3.5 6.3-2 1.4-4.7 1.9-6.8 4.1-1.8 1.9-3.5 2.6-5.2 2.6-1.4 0-2.1-1.2-2.1-3.2Z\"/>\n    \u003cpath d=\"M13.3 6.9c-1 2.1-.9 4.3-2.7 6.1\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseStomach":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M8.9 3.2v2.9c0 2 1.4 3.4 3.2 3.4 2.1 0 2.2-2.9 4.8-2.9 2.4 0 4 2.4 4 5.2 0 4.4-3.3 7.3-7.2 7.3-1.9 0-3-1-4.3-1-1.2 0-1.9.9-1.9 2.7\"/>\n    \u003cpath d=\"M5.4 3.2v3.2c0 2.5 1 4.4 3.4 5.8 1.5.9 1.1 2.2-.5 2.9-2.6 1.2-4.1 2.9-4.1 5.7\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitColor":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M12 20.3c-4.8 0-8.7-3.2-8.7-7.9S7.4 4 12.1 4c4.5 0 8.6 2.8 8.6 6.6 0 2.5-1.5 3.7-3.2 3.7h-2c-1 0-1.5.5-1.5 1.3 0 1 1 1.5 1 2.5 0 1.5-1.1 2.2-3 2.2Z\"/>\n    \u003ccircle cx=\"7.6\" cy=\"12\" r=\".8\"/>\n    \u003ccircle cx=\"10.3\" cy=\"8.3\" r=\".8\"/>\n    \u003ccircle cx=\"15\" cy=\"8\" r=\".8\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitExport":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M7 9.8H6a2 2 0 0 0-2 2v6.4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6.4a2 2 0 0 0-2-2h-1\"/>\n    \u003cpath d=\"M12 14V3.7m-3.2 3.2L12 3.7l3.2 3.2\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitPlans":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M4 4v16h16\"/>\n    \u003cpath d=\"m7 15 4.2-4.4 3.2 2.9L20 7.7M16 7.7h4v4\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitSync":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M12.6 18.5H5.3a2 2 0 0 1-2-2V6.7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v.9\"/>\n    \u003crect x=\"14\" y=\"9\" width=\"6.7\" height=\"11.5\" rx=\"1.5\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitUpdates":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M13.7 7.6c.9 3.9 2.8 5.8 6.7 6.7-3.9.9-5.8 2.8-6.7 6.7-.9-3.9-2.8-5.8-6.7-6.7 3.9-.9 5.8-2.8 6.7-6.7Z\"/>\n    \u003cpath d=\"M6.6 4.1c.4 2.1 1.2 3 3.3 3.4-2.1.4-2.9 1.3-3.3 3.4-.4-2.1-1.2-3-3.3-3.4 2.1-.4 2.9-1.3 3.3-3.4ZM17.9 3.4v3.4m-1.7-1.7h3.4\"/>\n  \u003c/g>\n\u003c/svg>"},"palette":[["#111111","#0677FF","#1794BB","#20983A","#EA6217","#E50063","#8F52EE"],["#FFFFFF","#6AAEFF","#50E0FA","#58D671","#FFC057","#FF82B8","#C29BFF"],["#111111","#0055B9","#036273","#196729","#7E4E00","#B1004D","#6402FF"],["#FFFFFF","#85BDFF","#7AE8FF","#78E08D","#FFD078","#FF9BC8","#D2B8FF"]],"phases":[["餐后能量利用","身体通常仍在消化、吸收上一餐的营养。","0–4 小时"],["餐后代谢回落","随着营养吸收减少，身体逐步利用储备能量。","4–8 小时"],["肝糖原供能","肝糖原帮助维持血糖，脂肪也参与供能。","8–12 小时"],["脂肪供能增加","随着断食持续，脂肪供能比例可能逐步增加。","12–18 小时"],["酮体逐步增加","身体可能产生更多酮体，作为补充能量来源。","18–24 小时"],["较长时间断食","供能变化继续，个体差异较大，并非越久越好。","24 小时及以上"]],"version":"0.72","updated":"2026-12-14"};
+const data={"art":{"BrandWordmarkZhHans":"\u003csvg width=\"190\" height=\"94\" viewBox=\"0 0 190 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n\u003cg clip-path=\"url(#clip0_27_23)\">\n\u003cpath d=\"M61.3 46.8V40.7V30.7L61.2 15.4C71.3 14.7 80.5 12.6 88.9 9.19999L83.9 0.599991C75.2 4.49999 64.5 6.7 51.9 7.2V46.8C51.6 64.5 48.6 78.3 43 88.1L51.9 92.4C57.9 82.2 61 67 61.3 46.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M90.6 40.7V30.7H71.4V40.7V93.5H81.4V40.7H90.6Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M12.1 31.5H25.4V0.999992H35V31.5H47.1V40.8H35V42.3C39.4 46.2 43.8 50.5 48.3 55.3L42.7 63.6C39.7 58.6 37.2 54.4 35 51.2V67.5H25.4V51.9C22.2 57.5 18.3 62.7 13.7 67.5L9.6 57.4C16.4 52.4 21.4 46.9 24.8 40.8H12.1V31.5ZM39.9 6.99999L48.2 7.99999C47.6 15.4 46.3 21.9 44.3 27.6L36.6 25.2C38.4 19.8 39.5 13.8 39.9 6.99999ZM19.1 7.89999C20.6 13.3 22 19.4 23.4 26.4L15.5 28.3C14.2 22.2 12.6 16.3 10.8 10.7L19.1 7.89999Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M9.4 5.39999H0.299999V67.5078H9.4V5.39999Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M41.9 77.2H9.4H0.299999V86.7H41.9V77.2Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M131.9 7.49999V82.9H121.9V76.9H111V85.3H100.8V7.49999H131.9ZM111 67.2H121.9V46.5H111V67.2ZM111 36.8H121.9V17H111V36.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M150.8 92.4H168.7C175.5 92.4 179 88.9 179 81.9V28.2H189.8V18.1H179V1.7H168.4V18.1V28.2V79.3C168.4 81.7 167.2 82.9 165 82.9C159.8 82.9 154.3 82.7 148.5 82.3L150.8 92.4Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M147.2 37.8C153.2 47.2 157.9 55.3 161.1 62.2L152.4 68.2C149 60.8 144.4 52.4 138.6 43.2L147.2 37.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M135.6 18.1V28.2H158.4V18.1H135.6Z\" fill=\"currentColor\"/>\n\u003c/g>\n\u003cdefs>\n\u003cclipPath id=\"clip0_27_23\">\n\u003crect width=\"190\" height=\"94\" fill=\"white\"/>\n\u003c/clipPath>\n\u003c/defs>\n\u003c/svg>","BrandWordmarkZhHant":"\u003csvg width=\"190\" height=\"93\" viewBox=\"0 0 190 93\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n\u003cg clip-path=\"url(#clip0_37_21695)\">\n\u003cpath d=\"M136.8 47.6184V57.3184H157.918V47.6184H136.8Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M146 59.3184C150.9 65.0184 154.7 69.9184 157.5 74.1184L149.2 79.9184C146.4 75.3184 142.6 70.1184 137.8 64.4184L146 59.3184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M167.9 40.9184V47.6184V57.3184V78.2184C167.9 81.6184 166.7 83.4184 164.5 83.4184C161.1 83.4184 157.5 83.1184 153.8 82.7184L156 92.5184H168C174.7 92.5184 178.1 88.5184 178.1 80.6184V57.3184H188.7V47.6184H178.1V40.9184H167.9Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M157.1 1.31839H167.2V10.4184H184.4V19.9184H167.2V28.6184H189.7V38.2184H134.5V28.6184H157.1V19.9184H139.4V10.4184H157.1V1.31839ZM131.1 7.31839V82.7184H121.3V76.6184H110.8V85.1184H100.8V7.31839H131.1ZM110.8 67.0184H121.3V46.3184H110.8V67.0184ZM110.8 36.9184H121.3V16.8184H110.8V36.9184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M89.9 9.61839L85.4 1.31839C77 5.61839 67.4 7.91839 56.6 8.31839V56.0184C56.4 63.6184 55.5 70.4184 54.1 76.3184L53.8 77.5184C52.9 80.5184 51.8 83.3184 50.6 85.8184L57.3 92.9184C62.4 83.7184 65.1 71.4184 65.5 56.0184V41.4184V32.4184V15.9184C74.5 15.1184 82.6 13.0184 89.9 9.61839Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M90.5 41.4184V32.4184H73.6V41.4184V92.8184H82.8V41.4184H90.5Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M51.6 20.3184C52.5 24.2184 53.3 28.7184 54 33.7184L48.6 35.0184C48.4 33.8184 48.3 32.8184 48.1 31.8184C43.1 32.8184 38.6 33.7184 34.5 34.3184L33.2 28.7184C35.2 27.4184 37.7 24.2184 40.7 19.1184C38.1 19.6184 35.4 20.1184 32.6 20.6184L30.9 14.9184C31.9 14.4184 32.8 13.6184 33.5 12.4184C35.5 8.81839 37.2 4.91838 38.6 0.718384L44.9 3.01838C42.9 7.51839 40.8 11.3184 38.8 14.4184L44 13.2184L47.1 7.01839L53.3 9.31839C48.6 18.1184 44.8 24.2184 41.8 27.7184C43.5 27.4184 45.3 27.1184 47.3 26.8184C46.9 25.1184 46.6 23.5184 46.3 22.0184L51.6 20.3184ZM29.5 21.0184C30.4 24.8184 31.2 29.2184 31.9 34.1184L26.6 35.4184L26.2 32.6184C21.2 33.7184 16.6 34.6184 12.5 35.3184L11.3 29.9184C13.3 28.5184 15.8 25.3184 18.8 20.1184C16.5 20.5184 14.2 20.8184 11.9 21.2184L10.4 15.7184C11.4 15.3184 12.2 14.5184 12.9 13.3184C14.8 9.41838 16.4 5.21839 17.7 0.718384L23.8 3.01838C21.8 7.91839 19.9 12.0184 17.9 15.3184C19.2 15.1184 20.5 14.8184 21.8 14.6184C22.9 12.4184 24.1 9.91838 25.4 7.31838L31.5 9.71839C26.8 18.6184 22.9 24.9184 19.9 28.6184C21.6 28.2184 23.4 27.8184 25.4 27.4184C25.1 25.7184 24.8 24.1184 24.6 22.6184L29.5 21.0184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M9.9 2.9184H0.900002V71.4705H9.9V44.7184H53.1V36.5184H9.9V2.9184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M49.5 81.4184H9.9H0.900002V90.0184H49.5V81.4184Z\" fill=\"currentColor\"/>\n\u003cpath d=\"M23.7998 47.5186C21.8998 52.1185 20 56.0188 18 59.2188C19.4 59.0188 20.8002 58.718 22.2002 58.418C23.2001 56.3181 24.3005 54.1182 25.4004 51.8184L31.5 54.1182C27.4375 61.8199 24.0173 67.5862 21.2441 71.4199H14.1973C15.6348 69.6399 17.2695 67.2064 19.0996 64.1182C16.6998 64.4181 14.3002 64.8188 11.9004 65.2188L10.4004 59.6182C11.4002 59.2181 12.2005 58.4182 12.9004 57.3184C14.8003 53.5184 16.4002 49.5181 17.7002 45.1182L23.7998 47.5186ZM29.5 65.5186C29.9371 67.3639 30.3502 69.3273 30.7402 71.4199H25.3652C25.1096 69.8902 24.8552 68.3816 24.5996 67.0186L29.5 65.5186ZM44.9004 47.418C42.9004 51.918 40.7998 55.7184 38.7998 58.8184C40.4998 58.4184 42.2004 58.1188 43.9004 57.7188C44.9004 55.7187 45.9996 53.618 47.0996 51.418L53.2998 53.7188C48.8983 61.9598 45.2859 67.8326 42.3809 71.4199H35.1807C36.78 69.6772 38.6201 67.0547 40.7002 63.5186C38.1002 64.1186 35.3996 64.6182 32.5996 65.1182L30.9004 59.3184C31.9003 58.8183 32.8001 58.0178 33.5 56.918C35.5999 53.3181 37.4004 49.318 38.9004 45.1182L44.9004 47.418ZM51.5996 64.8184C52.208 66.8261 52.7408 69.0194 53.2236 71.4199H45.9131C46.4349 71.3251 46.9639 71.2254 47.5 71.1182L46.2998 66.418L51.5996 64.8184Z\" fill=\"currentColor\"/>\n\u003c/g>\n\u003cdefs>\n\u003cclipPath id=\"clip0_37_21695\">\n\u003crect width=\"190\" height=\"93\" fill=\"white\"/>\n\u003c/clipPath>\n\u003c/defs>\n\u003c/svg>","FastingPhaseDecline":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M3.7 5.2v13.6h16.6\"/>\n    \u003cpath d=\"M7.1 7.6c3.1 0 4 3.5 6.2 5.1 1.7 1.2 3.8 1.6 6.8 1.6\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseHourglass":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M5.1 3.9h13.8M5.1 20.1h13.8\"/>\n    \u003cpath d=\"M6.6 3.9v2.5c0 2.5 2.7 4.2 5.4 5.6-2.7 1.4-5.4 3.1-5.4 5.6v2.5m10.8-16.2v2.5c0 2.5-2.7 4.2-5.4 5.6 2.7 1.4 5.4 3.1 5.4 5.6v2.5\"/>\n    \u003cpath d=\"m9.6 17.3 2.4-1.7 2.4 1.7\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseKetones":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"m7.1 14.1 2.7-4.6m3.1-.4 3.6 4.2\"/>\n    \u003ccircle cx=\"5.9\" cy=\"16.2\" r=\"2.4\"/>\n    \u003ccircle cx=\"11\" cy=\"7.4\" r=\"2.4\"/>\n    \u003ccircle cx=\"18.1\" cy=\"15.2\" r=\"2.4\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseLipid":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M12 3.2c2.7 4.2 6.8 7.7 6.8 11.2a6.8 6.8 0 0 1-13.6 0C5.2 10.9 9.3 7.4 12 3.2Z\"/>\n    \u003cpath d=\"M5.2 14.4c2.3-1.3 4.5-1.3 6.8 0s4.5 1.3 6.8 0\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseLiver":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M3.2 15.8c0-5.2 2.7-9.6 7.2-9.6 2 0 3.2.9 5.3.9 1.8 0 3.4-.5 5.1-1.1-.2 2.7-1.5 4.9-3.5 6.3-2 1.4-4.7 1.9-6.8 4.1-1.8 1.9-3.5 2.6-5.2 2.6-1.4 0-2.1-1.2-2.1-3.2Z\"/>\n    \u003cpath d=\"M13.3 6.9c-1 2.1-.9 4.3-2.7 6.1\"/>\n  \u003c/g>\n\u003c/svg>","FastingPhaseStomach":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M8.9 3.2v2.9c0 2 1.4 3.4 3.2 3.4 2.1 0 2.2-2.9 4.8-2.9 2.4 0 4 2.4 4 5.2 0 4.4-3.3 7.3-7.2 7.3-1.9 0-3-1-4.3-1-1.2 0-1.9.9-1.9 2.7\"/>\n    \u003cpath d=\"M5.4 3.2v3.2c0 2.5 1 4.4 3.4 5.8 1.5.9 1.1 2.2-.5 2.9-2.6 1.2-4.1 2.9-4.1 5.7\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitColor":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M12 20.3c-4.8 0-8.7-3.2-8.7-7.9S7.4 4 12.1 4c4.5 0 8.6 2.8 8.6 6.6 0 2.5-1.5 3.7-3.2 3.7h-2c-1 0-1.5.5-1.5 1.3 0 1 1 1.5 1 2.5 0 1.5-1.1 2.2-3 2.2Z\"/>\n    \u003ccircle cx=\"7.6\" cy=\"12\" r=\".8\"/>\n    \u003ccircle cx=\"10.3\" cy=\"8.3\" r=\".8\"/>\n    \u003ccircle cx=\"15\" cy=\"8\" r=\".8\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitExport":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M7 9.8H6a2 2 0 0 0-2 2v6.4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6.4a2 2 0 0 0-2-2h-1\"/>\n    \u003cpath d=\"M12 14V3.7m-3.2 3.2L12 3.7l3.2 3.2\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitPlans":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M4 4v16h16\"/>\n    \u003cpath d=\"m7 15 4.2-4.4 3.2 2.9L20 7.7M16 7.7h4v4\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitSync":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M12.6 18.5H5.3a2 2 0 0 1-2-2V6.7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v.9\"/>\n    \u003crect x=\"14\" y=\"9\" width=\"6.7\" height=\"11.5\" rx=\"1.5\"/>\n  \u003c/g>\n\u003c/svg>","ProBenefitUpdates":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  \u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    \u003cpath d=\"M13.7 7.6c.9 3.9 2.8 5.8 6.7 6.7-3.9.9-5.8 2.8-6.7 6.7-.9-3.9-2.8-5.8-6.7-6.7 3.9-.9 5.8-2.8 6.7-6.7Z\"/>\n    \u003cpath d=\"M6.6 4.1c.4 2.1 1.2 3 3.3 3.4-2.1.4-2.9 1.3-3.3 3.4-.4-2.1-1.2-3-3.3-3.4 2.1-.4 2.9-1.3 3.3-3.4ZM17.9 3.4v3.4m-1.7-1.7h3.4\"/>\n  \u003c/g>\n\u003c/svg>"},"palette":[["#111111","#0677FF","#1794BB","#20983A","#EA6217","#E50063","#8F52EE"],["#FFFFFF","#6AAEFF","#50E0FA","#58D671","#FFC057","#FF82B8","#C29BFF"],["#111111","#0055B9","#036273","#196729","#7E4E00","#B1004D","#6402FF"],["#FFFFFF","#85BDFF","#7AE8FF","#78E08D","#FFD078","#FF9BC8","#D2B8FF"]],"phases":[["餐后能量利用","身体通常仍在消化、吸收上一餐的营养。","0–4 小时"],["餐后代谢回落","随着营养吸收减少，身体逐步利用储备能量。","4–8 小时"],["肝糖原供能","肝糖原帮助维持血糖，脂肪也参与供能。","8–12 小时"],["脂肪供能增加","随着断食持续，脂肪供能比例可能逐步增加。","12–18 小时"],["酮体逐步增加","身体可能产生更多酮体，作为补充能量来源。","18–24 小时"],["较长时间断食","供能变化继续，个体差异较大，并非越久越好。","24 小时及以上"]],"version":"0.82","updated":"2026-12-22"};
 </script>
 <script>
 'use strict';
@@ -1581,15 +1592,15 @@ const catalog=[
  {id:'motion',name:'动效与反馈',ico:'play',desc:'让人知道刚才点了什么，以及状态发生了什么变化。',hint:'点击播放，对比正常动效和减少动态效果。系统的减少动态效果设置优先。',facts:['按下|文字和图标入口透明度 0.82','开关|过渡 0.18 秒','数据|过渡 0.22 秒','超过目标|呼吸单程 1.5 秒，减少动态效果时静止']},
  {id:'buttons',name:'按钮',ico:'button',group:1,desc:'主按钮明确下一步。放弃、取消和删除各自说明后果。',hint:'切换按钮状态，试试保存和放弃。',facts:['主按钮|最小高度 52 pt，圆角 8 pt','触控|普通操作最小高度 44 pt','等待|显示进度并防止重复提交','放弃|先告知本次不会保存，再提供继续计时']},
  {id:'timer',name:'计时表盘',ico:'timer',group:1,desc:'达标后计时继续。点「结束」进入确认页，保存后才结束。',hint:'切换计时状态或拖动时间轴，观察读数、阶段和进度弧。',facts:['表盘|直径 256 pt，环宽 8 pt','主读数|45 pt 圆体，半粗，等宽数字','进度|画弧最多一圈，正计时百分比可超过 100%','时间|目标时间为预计达标时刻，结束为实际结束时刻']},
- {id:'plans',name:'计划选择',ico:'clock',group:1,desc:'每个圆代表一天。白色表示断食，黑色表示进食。',hint:'切换 Pro 权益，点按单日或多日计划。关闭订阅提示后保留选择。',facts:['选中|只改变勾选标记，卡片保持原位','图形|每个 24 pt，多圆间隔 4 pt','卡片|最小高度 88 pt，列间距 12 pt','权限|新建断食时，超过 16 小时的计划需要 Pro。补记历史不受限']},
- {id:'dial',name:'自定义表盘',ico:'settings',group:1,desc:'沿圆弧拖动调整计划。每 15° 对应 1 小时。',hint:'拖动白色手柄，或聚焦后按方向键。点击「使用此计划」确认。',facts:['画布|184 × 184 pt','范围|12:12 至 23:1，每次 1 小时','越界|拖出范围时停在原端点','确认|「使用此计划」用强调色。超过 16 小时显示黑白 PRO 徽标']},
+ {id:'plans',name:'计划选择',ico:'clock',group:1,desc:'每个圆代表一天。白色表示断食，黑色表示进食。',hint:'切换 Pro 权益，点按单日或多日计划。关闭订阅提示后保留选择。',facts:['选中|只改变勾选标记，卡片保持原位','图形|每个 24 pt，多圆间隔 4 pt','卡片|最小高度 88 pt，列间距 12 pt','权限|新选超过 16 小时的目标需要 PRO，补记也一样。已解锁或保留原目标时隐藏']},
+ {id:'dial',name:'自定义表盘',ico:'settings',group:1,desc:'沿圆弧拖动调整计划。每 15° 对应 1 小时。',hint:'拖动白色手柄，或聚焦后按方向键。点击「使用此计划」确认。',facts:['画布|184 × 184 pt','范围|12:12 至 23:1，每次 1 小时','越界|拖出范围时停在原端点','确认|「使用此计划」用强调色。超过 16 小时且仍需解锁时显示黑白 PRO 徽标']},
  {id:'date',name:'日期与时间',ico:'calendar',group:1,desc:'点按日期展开日历。今天和选中日期分别标记。',hint:'点月份或时间，拨动滚轮。切换强调色，对照今天和选中日期。',facts:['日期|数字日期包含年份，分隔符为斜线','时间|编辑精度为分钟','锚点|弹层跟随日期与时间胶囊组','示例范围|可在过去十年内演示，App 按实际记录约束']},
- {id:'weight',name:'体重滚轮',ico:'weight',group:1,desc:'上次的体重只是建议。未选用、未拨动，就不记录。',hint:'点右侧数值打开滚轮。试试沿用上次体重、移除和同日覆盖。',facts:['读数|上次体重保留一位小数，选中的整数省略小数','范围|下限为 40 kg 或 88.2 lb','空值|移除后仍显示单位，滚轮定位到空值','同一天|覆盖前先确认，取消保留原记录']},
+ {id:'weight',name:'体重滚轮',ico:'weight',group:1,desc:'上次的体重只是建议。未选用、未拨动，就不记录。',hint:'点右侧数值打开滚轮。试试沿用上次体重、移除和同日覆盖。',facts:['读数|上次体重保留一位小数，选中的整数省略小数','范围|下限为 40 kg、88.2 lb 或 80 斤','空值|移除后仍显示单位，滚轮定位到空值','同一天|覆盖前先确认，取消保留原记录']},
  {id:'notes',name:'感受与笔记',ico:'smile',group:1,desc:'记录这次的感受。提前结束和达成目标有不同的快捷短语。',hint:'选择表情，点按短语或直接写笔记，再切换结果。',facts:['表情|单选，再次点按清除','短语|插入可编辑的普通文本','笔记|内容可以留空','结果|由实际时长与目标比较得出']},
  {id:'charts',name:'统计图表',ico:'chart',group:1,desc:'按时间查看断食记录、达标分布与体重变化。',hint:'长按柱或方格查看详情，松手收起。点折线上的圆点查看当天体重。',facts:['分布|按最近 14 周展示','查看数据|长按 0.2 秒进入查看状态','零数据|使用中性底色，保留时间位置','体重|纵轴上下留白，避免放大小幅变化']},
  {id:'phases',name:'阶段时间轴',ico:'phases',group:1,desc:'时间点表示进度，图标解释阶段。只为当前阶段的图标着色。',hint:'拖动时长或点按任一阶段，查看节点与图形的变化。',facts:['时间轴|标记列宽 16 pt','布局|时间在上，左图右文，标题与说明纵排','状态|实心为已过，双圈为当前，空心为后续','说明|按时长估算，不代表实际检测结果']},
  {id:'feedback',name:'提示与确认',ico:'feedback',group:1,desc:'短反馈自动消失，需要处理的错误保留在操作附近。',hint:'选择反馈类型，试试重试或取消。',facts:['普通反馈|1.5 秒','开始或调整|3 秒','错误|保留输入，说明补救方式','危险操作|确认前说明后果，保留安全退出路径']},
- {id:'settings',name:'设置列表',ico:'list',group:2,desc:'设置项用统一的图标列、字段和右侧附件。',hint:'试试单位菜单、提醒开关和历史入口。',facts:['分组标题|文字和记录按钮首基线对齐','开关|轨道 48 × 22 pt','附件|当前值用次级色，指示箭头用三级色','入口|记录和历史共用体重示例']},
+ {id:'settings',name:'设置列表',ico:'list',group:2,desc:'设置项用统一的图标列、字段和右侧附件。',hint:'切换免费和 Pro，向下滚动查看数据管理与支持。所有操作仅供演示。',facts:['分组标题|文字和记录按钮首基线对齐','开关|轨道 48 × 22 pt','附件|当前值用次级色，指示箭头用三级色','入口|数据管理集中导出、导入和重置。支持组的三个入口统一使用右箭头']},
  {id:'sheet',name:'面板与导航',ico:'sheet',group:2,desc:'面板围绕一个任务，退出、提交和删除各有固定的位置。',hint:'分别打开目标和补记面板，试试关闭、返回与保存。',facts:['层次|系统外壳、页面底色、组件表面、内容','主操作|位于底部安全区域，内容可独立滚动','补记与编辑|默认高度为最大可用高度的 68%','适配|演示只体现层级与动作，系统材质由 iOS 管理']},
  {id:'pro',name:'订阅与权益',ico:'sparkles',group:2,desc:'先看权益，再选方案。已解锁时保留感谢和权益，收起价格。',hint:'切换试用资格、商品状态和选中方案。所有价格与购买行为仅用于演示。',facts:['方案|月度、年度、终身','选中|强调色内描边 1.5 pt，配合勾选显示','试用|仅符合条件时强调免费 3 个月','价格|正式环境读取 StoreKit 的地区价格']},
  {id:'widget',name:'小组件与实时活动',ico:'devices',group:2,desc:'同一份计时信息，在不同尺寸里保留最重要的读数。',hint:'切换状态和展示位置，观察颜色和信息密度。',facts:['状态小组件|只使用品牌黑白','进度小组件|仅全彩模式的进度弧跟随强调色','实时活动|只呈现进行中的断食，达标后仍可结束','操作|展开态的结束和放弃都需进入 App']},
@@ -1766,7 +1777,12 @@ demos.timer=el=>{
   endSheet(seconds,()=>set(0),()=>set(0));
  };draw();return stop
 };
-const protag='<span class="proTag">PRO</span>';
+function setPlanBadge(button,title,locked){
+ button.setAttribute('aria-label',title+(locked?'，Pro':''));
+ const badge=$('.proTag',button);
+ if(!locked)badge?.remove();
+ else if(!badge)button.insertAdjacentHTML('beforeend','<span class="proTag" aria-hidden="true">PRO</span>');
+}
 function gate(trigger,onUnlock){
  // 保持计划页和表盘原位，模拟解锁后仍由用户主动选择目标。
  function offers(){
@@ -1783,14 +1799,15 @@ function gate(trigger,onUnlock){
  popup('解锁断时 Pro','超过 16 小时的计划需要 Pro。',[['查看方案',offers,'primary',{keepOpen:true}],['返回计划']])
 }
 
-const dialControl=()=>`<div class="customDial"><div role="slider" tabindex="0" aria-valuemin="12" aria-valuemax="23" aria-label="自定义目标" class="knobArea"></div><button class="subbtn"></button></div>`;
-function bindPlanDial(el,initial,choose){
+const dialControl=()=>`<div class="customDial"><div role="slider" tabindex="0" aria-valuemin="12" aria-valuemax="23" aria-label="自定义目标" class="knobArea"></div><button class="subbtn">使用此计划</button></div>`;
+function bindPlanDial(el,initial,locked,choose){
  let h,edge=null;
  const box=$('.knobArea',el),use=$('.customDial .subbtn',el),steps=$('.stepHours',el);
+ const refreshBadge=()=>setPlanBadge(use,'使用此计划',locked(h));
  function draw(n){
   h=Math.min(23,Math.max(12,Math.round(n)));
   box.innerHTML=dialFace(h);box.setAttribute('aria-valuenow',h);box.setAttribute('aria-valuetext',ratioLabel(h));
-  use.innerHTML='使用此计划'+(h>16?protag:'');
+  refreshBadge();
   if(steps){
    $('button:first-child',steps).disabled=h===12;$('button:last-child',steps).disabled=h===23;
    $('output',steps).textContent='断食 '+h+' 小时'
@@ -1811,32 +1828,42 @@ function bindPlanDial(el,initial,choose){
   $('button:first-child',steps).onclick=()=>draw(h-1);
   $('button:last-child',steps).onclick=()=>draw(h+1);
  }
- use.onclick=()=>choose(h);draw(initial);
+ use.onclick=()=>choose(h);draw(initial);return refreshBadge;
 }
 function planCards(hours,selected){
- return `<div class="planGrid">${hours.map(h=>h?`<button class="planOption" data-hour="${h}" aria-pressed="${h===selected}" aria-label="${ratioLabel(h)}${h>16?'，Pro':''}">${h>16?protag:''}<span class="planArt">${Array.from({length:Math.ceil(h/24)},(_,i)=>ratioMark(Math.min(24,h-i*24))).join('')}</span><b>${ratioLabel(h)}</b>${selected===h?tick():''}</button>`:'<span class="placeholder">更多目标开放中</span>').join('')}</div>`;
+ return `<div class="planGrid">${hours.map(h=>h?`<button class="planOption" data-hour="${h}" aria-pressed="${h===selected}"><span class="planArt">${Array.from({length:Math.ceil(h/24)},(_,i)=>ratioMark(Math.min(24,h-i*24))).join('')}</span><b>${ratioLabel(h)}</b>${selected===h?tick():''}</button>`:'<span class="placeholder">更多目标开放中</span>').join('')}</div>`;
 }
-function mountPlans(root,selected,choose){
+function mountPlans(root,selected,locked,choose){
  root.innerHTML='<h3>单日</h3>'+planCards([12,14,16,18],selected)+'<h3 class="customHeading">自定义</h3>'+dialControl()+'<h3>多日</h3>'+planCards([36,48,72,0],selected);
- bindPlanDial(root,selected,h=>choose(h,'.customDial .subbtn'));
- $$('[data-hour]',root).forEach(b=>b.onclick=()=>choose(+b.dataset.hour,`[data-hour="${b.dataset.hour}"]`));
+ const refreshDial=bindPlanDial(root,selected,locked,h=>choose(h,'.customDial .subbtn'));
+ const cards=$$('[data-hour]',root);
+ function refreshCards(){
+  for(const b of cards){
+   const h=+b.dataset.hour;
+   setPlanBadge(b,ratioLabel(h),locked(h));
+  }
+ }
+ cards.forEach(b=>b.onclick=()=>choose(+b.dataset.hour,`[data-hour="${b.dataset.hour}"]`));
+ refreshCards();
+ return ()=>{refreshCards();refreshDial()};
 }
 demos.plans=el=>{
- let selected=16,pro=false;
+ let selected=16,pro=false,refreshBadges;
  el.innerHTML=`<div class="demoStack">${seg(['免费','Pro 已解锁'])}<div class="planGroup"></div></div>`;
- const root=$('.planGroup',el);
- function draw(){mountPlans(root,selected,(h,focus)=>{
-  if(!pro&&h>16)return gate($(focus,root),()=>$('.seg [data-i="1"]',el).click());
+ const root=$('.planGroup',el),locked=h=>!pro&&h>16;
+ function draw(){refreshBadges=mountPlans(root,selected,locked,(h,focus)=>{
+  if(locked(h))return gate($(focus,root),()=>$('.seg [data-i="1"]',el).click());
   selected=h;draw();$(focus,root).focus({preventScroll:true});
   if(focus.startsWith('.customDial'))toast('已选择 '+ratioLabel(h));
  })}
- bindSeg($('.seg',el),i=>{pro=!!i;if(!pro&&selected>16){selected=16;draw()}});draw()
+ bindSeg($('.seg',el),i=>{pro=!!i;if(locked(selected)){selected=16;draw()}else refreshBadges()});draw()
 };
 demos.dial=el=>{
  let pro=false;
  el.innerHTML=`<div class="demoStack">${seg(['免费','Pro 已解锁'])}${dialControl()}<div class="stepHours"><button class="pill" aria-label="减少一小时">−</button><output></output><button class="pill" aria-label="增加一小时">+</button></div></div>`;
- bindSeg($('.seg',el),i=>{pro=!!i});
- bindPlanDial(el,16,h=>h>16&&!pro?gate($('.customDial .subbtn',el),()=>$('.seg [data-i="1"]',el).click()):toast('已选择 '+ratioLabel(h)))
+ const locked=h=>!pro&&h>16;
+ const refreshBadge=bindPlanDial(el,16,locked,h=>locked(h)?gate($('.customDial .subbtn',el),()=>$('.seg [data-i="1"]',el).click()):toast('已选择 '+ratioLabel(h)));
+ bindSeg($('.seg',el),i=>{pro=!!i;refreshBadge()})
 };
 demos.phases=el=>{
  el.innerHTML=`<div class="phaseCol"><label>已断食 <output></output><input type="range" min="0" max="30" value="6" aria-label="已断食小时"></label><div class="timeline">${data.phases.map(([t,body,h],i)=>`<button><small>${h}</small><span>${ASSET_MAP[phaseIcons[i]]}<span><b>${t}</b><small>${body}</small></span></span></button>`).join('')}</div><p>按断食时间估算，实际变化因人而异。</p></div>`;
@@ -1871,35 +1898,108 @@ demos.phases=el=>{
   };
   const segment = (names, active, label='示例状态') => `<div class="qf-seg" role="group" aria-label="${label}">${names.map((t,i)=>`<button data-mode="${i}" aria-pressed="${active===i}">${t}</button>`).join('')}</div>`;
   const toggle = (id, title, pic, on) => `<button class="qf-row" role="switch" aria-checked="${on}" data-act="${id}">${pic?'<span>'+pic+'</span>':''}${title}<i class="qf-switch" aria-hidden="true"></i></button>`;
-  demos.settings = el => {
-    const demo=stage(el,'qf-stack');
+  demos.settings = (el,initialPro=false) => {
+    const demo=stage(el,'qf-settings');
     const days=['一','二','三','四','五','六','日'];
-    demo.innerHTML=`<div class="qf-setting-list"><div class="qf-caption">体重<a href="#weight" aria-label="记录体重">${icon('plus',14)}记录</a></div>
+    const cloud=glyph('<path d="M7 19a5 5 0 1 1-.4-10 6.5 6.5 0 0 1 12.7 1.6A4.3 4.3 0 0 1 18 19z"/>');
+    const heart=glyph('<path d="M12 21C9 18.4 2 13.5 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5.5-7 10.4-10 13Z"/>');
+    const archivebox=glyph('<rect x="2" y="4" width="20" height="4" rx="1.3"/><path d="M4 8v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M9 12h6"/>');
+    const storage=glyph('<ellipse cx="12" cy="5.5" rx="8.5" ry="3.2"/><path d="M3.5 5.5v13c0 4.3 17 4.3 17 0v-13M3.5 12c0 4.3 17 4.3 17 0"/>');
+    const mail=glyph('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>');
+    const star=glyph('<path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/>');
+    const receive=glyph('<path d="M7 9H4v12h16V9h-3M12 2v13m-4-4 4 4 4-4"/>');
+    const shield=glyph('<path d="M12 2.5 20 6v6c0 4.3-3.1 7.1-8 9.5C7.1 19.1 4 16.3 4 12V6zM12 7.4v5.4m0 3v.2"/>');
+    const hand=glyph('<path d="M7 14V5.5a1.5 1.5 0 0 1 3 0V11 3.5a1.5 1.5 0 0 1 3 0V11 5a1.5 1.5 0 0 1 3 0v6.5V8a1.5 1.5 0 0 1 3 0v7a6.8 6.8 0 0 1-6.8 7c-3 0-5-1.6-6.3-4L3 12.7c-.9-1.8 1-3 2.2-1.6z"/>');
+    const titles={reminder:'定时提醒',data:'数据管理',backup:'体重备份',about:'关于断时'};
+    const units={
+      kg:{name:'公斤',label:'公斤（kg）',local:'70 kg',backup:'70.4 kg'},
+      lb:{name:'磅',label:'磅（lb）',local:'154.3 lb',backup:'155.2 lb'},
+      jin:{name:'斤',label:'斤（500 克）',local:'140 斤',backup:'140.8 斤'}
+    };
+    const pro='<small data-pro>Pro</small>';
+    const row=(id,title,pic,accessory='')=>`<button class="qf-row" data-act="${id}"><span>${pic}</span>${title}<span>${accessory?icon(accessory,16):''}</span></button>`;
+    demo.innerHTML=segment(['免费','Pro 已解锁'],0,'模拟权益')+`<div class="qf-stack">
+      <div class="qf-setting-list"><div class="qf-caption">体重<a href="#weight" aria-label="记录体重">${icon('plus',14)}记录</a></div>
       <div class="qf-group">
-        <button data-act="unit" class="qf-row" aria-expanded="false"><span>${swap}</span>体重单位<span><span data-unit>kg</span>${menu}</span></button>
+        <button data-act="unit" class="qf-row" aria-expanded="false"><span>${swap}</span>体重单位<span><span data-unit>${units.kg.name}</span>${menu}</span></button>
+        ${toggle('health','从 Apple 健康读取体重',heart,false)}
         <a class="qf-row" href="#weight"><span>${icon('list',20)}</span>历史记录<span>${icon('chevron',15)}</span></a>
-        <div class="qf-floating qf-units" role="group" aria-label="选择单位" hidden>${['kg','lb'].map(u=>`<button data-value="${u}" aria-pressed="${u==='kg'}">${icon('check',16)}${u}</button>`).join('')}</div>
+        <div class="qf-floating qf-units" role="group" aria-label="选择单位" hidden>${Object.entries(units).map(([id,u])=>`<button data-value="${id}" aria-pressed="${id==='kg'}">${icon('check',16)}${u.label}</button>`).join('')}</div>
       </div>
+      <small data-health-note role="status" hidden>同一天优先显示手动记录。</small>
       <div class="qf-caption">提醒</div>
       <div class="qf-group">
-        <button class="qf-row" data-act="reminder"><span>${calendar}</span>定时提醒<span><span data-time>关闭</span>${icon('chevron',16)}</span></button>
+        <button class="qf-row" data-act="reminder"><span>${calendar}</span>${titles.reminder}<span><span data-time>关闭</span>${icon('chevron',16)}</span></button>
         ${toggle('near','达标前 1 小时',alarm,true)}
         ${toggle('done','达成目标时',goal,true)}
+      </div>
+      <div class="qf-caption">数据安全</div>
+      <div class="qf-group">
+        ${toggle('sync','iCloud 同步'+pro,cloud,false)}
+        ${row('data',titles.data,storage,'chevron')}
+      </div>
+      <div class="qf-caption">支持</div>
+      <div class="qf-group">
+        ${row('feedback','意见反馈',mail,'chevron')}
+        ${row('rate','去评分',star,'chevron')}
+        ${row('about',titles.about,icon('info'),'chevron')}
       </div></div>
-      <div class="qf-reminder" role="group" aria-label="定时提醒" hidden>
-        <div class="qf-reminder-head"><button data-act="back">${icon('chevron',18)}返回</button><strong>定时提醒</strong></div>
-        <div class="qf-group">${toggle('start','开启提醒','',false)}</div>
-        <small>断食中会跳过开始提醒。</small>
-        <div data-schedule hidden>
-          <div class="qf-caption">提醒时间</div>
-          <div class="qf-group"><div class="qf-line"><span>时间</span><input type="time" required step="60"></div></div>
-          <div class="qf-caption">重复日期</div>
-          <div class="qf-group qf-days" role="group" aria-label="重复日期">${days.map((d,i)=>`<button aria-pressed="true" data-day="${i}">周${d}${icon('check',19)}</button>`).join('')}</div>
+      <div class="qf-detail" role="group" hidden>
+        <div class="qf-detail-head"><button data-act="back">${icon('chevron',18)}返回</button><strong></strong></div>
+        <div data-panel="data" hidden>
+          <div class="qf-caption">断食记录</div>
+          <div class="qf-group">
+            ${row('export','导出数据'+pro,icon('export'))}
+            ${row('import','导入数据',receive)}
+          </div>
+          <div class="qf-group">${row('backup',titles.backup,archivebox,'chevron')}</div>
+          <div class="qf-group">${row('reset','从头再来',icon('reset'))}</div>
         </div>
-        <dialog aria-label="至少选择一天"><strong>至少选择一天</strong><p>开启提醒时，至少选择一个重复日期。</p><button data-act="ok">好</button></dialog>
-      </div>`;
+        <div data-panel="backup" hidden>
+          <div class="qf-group" data-files>
+            ${row('weight-export','导出体重记录',icon('export'))}
+            ${row('weight-import','导入体重记录',receive)}
+          </div>
+          <small>只包含在断时记录的体重，不含断食记录或从 Apple 健康读取的体重。</small>
+          <div data-review hidden>
+            <div class="qf-caption" role="heading" aria-level="4" tabindex="-1">导入预览</div>
+            <div class="qf-group">
+              <div class="qf-line"><span>新增</span>2</div>
+              <div class="qf-line"><span>覆盖</span>1</div>
+              <div class="qf-line"><span>相同记录</span>3</div>
+            </div>
+            <div class="qf-caption">同日记录</div>
+            <div class="qf-group">
+              <div class="qf-row"><div>2026/12/14<br><small class="qf-dim" data-readings></small></div></div>
+            </div>
+            <div class="qf-group">
+              <button class="qf-row red" data-act="replace" aria-haspopup="dialog">导入并覆盖</button>
+              <button class="qf-row" data-act="cancel-review">取消</button>
+            </div>
+          </div>
+        </div>
+        <div data-panel="about" hidden>
+          <div class="qf-about-brand" role="img" aria-label="断时">${brand().replaceAll('clip0_27_23','qf-about-wordmark')}</div>
+          <small>版本 · 演示</small>
+          <div class="qf-group">
+            ${row('safety','使用须知',shield,'chevron')}
+            ${row('privacy','隐私说明',hand,'chevron')}
+          </div>
+        </div>
+        <div data-panel="reminder" hidden>
+          <div class="qf-group">${toggle('start','开启提醒','',false)}</div>
+          <small>断食中会跳过开始提醒。</small>
+          <div data-schedule hidden>
+            <div class="qf-caption">提醒时间</div>
+            <div class="qf-group"><div class="qf-line"><span>时间</span><input type="time" required step="60"></div></div>
+            <div class="qf-caption">重复日期</div>
+            <div class="qf-group qf-days" role="group" aria-label="重复日期">${days.map((d,i)=>`<button aria-pressed="true" data-day="${i}">周${d}${icon('check',19)}</button>`).join('')}</div>
+          </div>
+          <dialog aria-label="至少选择一天"><strong>至少选择一天</strong><p>开启提醒时，至少选择一个重复日期。</p><button data-act="ok">好</button></dialog>
+        </div>
+      </div></div>`;
     const list=demo.querySelector('.qf-setting-list'), schedule=demo.querySelector('[data-schedule]'), alert=demo.querySelector('dialog');
-    const picker=demo.querySelector('.qf-units'), open=demo.querySelector('[data-act=unit]'), time=demo.querySelector('input'), reminder=demo.querySelector('.qf-reminder');
+    const picker=demo.querySelector('.qf-units'), open=demo.querySelector('[data-act=unit]'), time=demo.querySelector('input'), detail=demo.querySelector('.qf-detail');
     const setOpen = show => { picker.hidden=!show; open.setAttribute('aria-expanded',String(show)); if(show)picker.querySelector('[aria-pressed=true]').focus({preventScroll:true}); };
     const displayTime=mountTimeWheel(time);
     let savedTime='';
@@ -1907,11 +2007,40 @@ demos.phases=el=>{
       if(time.value) savedTime=time.value;
       demo.querySelector('[data-time]').textContent=schedule.hidden?'关闭':savedTime;
     };
-    const showReminder=show=>{
-      list.inert=show;
-      reminder.hidden=!show;
-      if(show)reminder.scrollTop=0;
-      demo.querySelector(show?'[data-act=back]':'[data-act=reminder]').focus();
+    const path=[], review=detail.querySelector('[data-review]');
+    let unlocked=false, imported=false;
+    const setPro=enabled=>{
+      unlocked=enabled;
+      demo.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mode==='1')===enabled));
+      demo.querySelectorAll('[data-pro]').forEach(marker=>marker.hidden=enabled);
+      if(!enabled)demo.querySelector('[data-act=sync]').setAttribute('aria-checked','false');
+    };
+    setPro(initialPro);
+    const showReview=visible=>{
+      review.hidden=!visible;
+      detail.querySelector('[data-files]').hidden=visible;
+      detail.querySelector('[data-panel=backup] > small').hidden=visible;
+      detail.scrollTop=0;
+      if(visible){
+        const unit=units[picker.querySelector('[aria-pressed=true]').dataset.value];
+        review.querySelector('[data-readings]').textContent=`本机 ${unit.local} 08:16，备份 ${unit.backup} 09:41`;
+      }
+      (visible?review.querySelector('[role=heading]'):detail.querySelector('[data-act=weight-import]')).focus();
+    };
+    const navigate=button=>{
+      const target=button?detail.querySelector('[data-act=back]'):path.pop();
+      if(button)path.push(button);
+      const panel=path.at(-1)?.dataset.act;
+      list.inert=!!panel;
+      detail.hidden=!panel;
+      if(panel){
+        const title=titles[panel];
+        detail.setAttribute('aria-label',title);
+        detail.querySelector('strong').textContent=title;
+        detail.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==panel);
+        detail.scrollTop=0;
+      }
+      target.focus();
     };
     time.oninput=refresh;
     time.onblur=()=>{time.value=savedTime};
@@ -1919,7 +2048,8 @@ demos.phases=el=>{
       if(e.key!=='Escape')return;
       if(alert.open){e.stopPropagation();return}
       if(!picker.hidden){e.stopPropagation();setOpen(false);open.focus()}
-      else if(!reminder.hidden){e.stopPropagation();showReminder(false)}
+      else if(!review.hidden){e.stopPropagation();showReview(false)}
+      else if(!detail.hidden){e.stopPropagation();navigate()}
     };
     demo.onfocusout=e=>{if(!picker.hidden&&e.relatedTarget&&!picker.contains(e.relatedTarget)&&e.relatedTarget!==open)setOpen(false)};
     demo.onclick=e=>{
@@ -1928,11 +2058,43 @@ demos.phases=el=>{
       if(!b)return;
       if(b===open)return setOpen(picker.hidden);
       if(b.dataset.value){
-        demo.querySelector('[data-unit]').textContent=b.dataset.value;
+        demo.querySelector('[data-unit]').textContent=units[b.dataset.value].name;
         picker.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
         setOpen(false);open.focus();
-      }else if(b.dataset.act==='reminder'||b.dataset.act==='back'){
-        showReminder(b.dataset.act==='reminder');
+      }else if(b.hasAttribute('data-mode')){
+        setPro(b.dataset.mode==='1');
+      }else if(titles[b.dataset.act]){
+        navigate(b);
+      }else if(b.dataset.act==='back'){
+        if(!review.hidden)showReview(false);
+        navigate();
+      }else if(b.dataset.act==='weight-export'){
+        toast('体重记录已导出（演示，不创建文件）');
+      }else if(b.dataset.act==='weight-import'){
+        if(imported)toast('这些体重记录已在本机，无需导入。');
+        else showReview(true);
+      }else if(b.dataset.act==='cancel-review'){
+        showReview(false);
+      }else if(b.dataset.act==='replace'){
+        popup('覆盖同日的体重记录？','同日的本机记录将被备份中的记录替换，其他日期的记录会保留。',[['导入并覆盖',()=>{
+          imported=true;
+          showReview(false);
+          toast('体重记录已导入（演示）');
+        },'subbtn red'],['取消']]);
+      }else if(!unlocked&&b.querySelector('[data-pro]')){
+        popup('解锁断时 Pro','此功能需要 Pro。',[['模拟解锁',()=>setPro(true),'primary'],['取消']]);
+      }else if(b.dataset.act==='reset'){
+        popup('从头再来？','仅重置此处的演示设置，不影响设备上的记录。',[['从头再来',()=>{
+          demos.settings(el,unlocked);
+          el.querySelector('[data-act=unit]').focus();
+          toast('演示设置已重置');
+        },'subbtn red'],['取消']]);
+      }else if(b.dataset.act==='safety'){
+        popup('使用须知','本产品用于断食计时和个人记录，不提供诊断、治疗建议或效果承诺。',[['好']]);
+      }else if(b.dataset.act==='privacy'){
+        popup('隐私说明','在断时记录的体重保存在本机，可单独导入和导出。经你允许，断时可读取「健康」中的体重，不会修改这些记录或将其纳入备份。',[['好']]);
+      }else if(['export','import','feedback','rate'].includes(b.dataset.act)){
+        toast({export:'演示导出，不创建文件',import:'演示导入，不读取文件',feedback:'演示打开邮件',rate:'演示前往 App Store 评分'}[b.dataset.act]);
       }else if(b.dataset.act==='ok'){
         alert.close();
       }else if(b.hasAttribute('data-day')){
@@ -1942,6 +2104,7 @@ demos.phases=el=>{
       }else if(b.getAttribute('role')==='switch'){
         const enabled=b.getAttribute('aria-checked')!=='true';
         b.setAttribute('aria-checked',String(enabled));
+        if(b.dataset.act==='health')demo.querySelector('[data-health-note]').hidden=!enabled;
         if(b.dataset.act==='start'){
           schedule.hidden=!enabled;
           if(!savedTime){
@@ -2244,11 +2407,15 @@ demos.phases=el=>{
 
 // Web previews. Mass is stored in kilograms, even when the display unit changes.
 (() => {
-  const pound = .45359237;
+  const kgPerUnit = {kg:1, lb:.45359237, 斤:.5};
+  const units = Object.keys(kgPerUnit);
   const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
-  const numeric = (kg,unit) => unit === 'kg' ? kg : kg / pound;
+  const numeric = (kg,unit) => kg / kgPerUnit[unit];
+  // 0.1 斤刚好是 0.05 kg。滚轮和读数按相同规则取舍，原始公斤值不变。
+  const tenths = new Intl.NumberFormat('zh-CN',{useGrouping:false,minimumFractionDigits:1,maximumFractionDigits:1,roundingMode:'halfEven'});
+  const display = (kg,unit) => tenths.format(numeric(kg,unit));
   const reading = (kg,unit,previous=false) => {
-    const value = numeric(kg,unit).toFixed(1);
+    const value = display(kg,unit);
     return (previous ? '上次 ' + value : Number(value)) + ' ' + unit;
   };
   const daysAgo = n => {
@@ -2282,7 +2449,7 @@ demos.phases=el=>{
     const suggested=()=>latest() ?? 50;
     const reset=()=>{draft=null;removed=false;editor=null};
     let lastSent=null;
-    const massLabel=kg=>`<b>${Number(numeric(kg,unit).toFixed(1))}</b> ${unit}`;
+    const massLabel=kg=>`<b>${Number(display(kg,unit))}</b> ${unit}`;
     const history=()=>Object.entries(records).map(([day,{kg,time}])=>`
       <div class="qw-day" role="heading" aria-level="4">${dayTitle(+day)}</div>
       <div class="qw-swipe">
@@ -2296,7 +2463,7 @@ demos.phases=el=>{
       const hasHistory=latest()!=null;
       root.innerHTML=`
         <div class="qw-top">${select('case','示例状态',['有上次记录','首次记录','当天已有记录'],scenario)}
-          ${segments('体重单位',['kg','lb'],unit==='kg'?0:1)}</div>
+          ${segments('体重单位',units,units.indexOf(unit))}</div>
         ${editor?`<div class="qw-nav"><button type="button" data-action="cancel">取消</button><strong>${editing?'编辑体重':'记录体重'}</strong></div>`:''}
         <div class="qw-box">
           <div class="qw-row">${editor?'<span class="qw-sub">体重</span>':'<span>体重<span class="qw-sub">（可选）</span></span>'}
@@ -2364,8 +2531,8 @@ demos.phases=el=>{
         <div class="qw-meta"><span class="qw-sub">${unit}</span><button type="button"></button></div>
       `;
       const action=pop.querySelector('.qw-meta button'), rolls=Array.from(pop.querySelectorAll('.qw-roll'));
-      const original=draft??suggested(), min=unit==='kg'?400:882, max=unit==='kg'?10000:22046;
-      const reference=clamp(Math.round(numeric(original,unit)*10),min,max);
+      const original=draft??suggested(), min=Math.round(numeric(40,unit)*10), max=Math.floor(numeric(1000,unit)*10);
+      const reference=clamp(Math.round(Number(display(original,unit))*10),min,max);
       const hasEmpty=removed;
       let amount=hasEmpty?null:reference;
       const part=(n,col)=>col===0?Math.floor(n/10):n%10;
@@ -2395,7 +2562,7 @@ demos.phases=el=>{
         const next=numberAt(value+delta,slot);
         amount=next===null?null:clamp(current+(next-part(current,col))*(col===0?10:1),min,max);
         removed=amount===null;
-        draft=removed?null:amount===reference?original:amount===min?40:amount/10*(unit==='kg'?1:pound);
+        draft=removed?null:amount===reference?original:amount===min?40:amount/10*kgPerUnit[unit];
         update();
       }
       update();
@@ -2468,9 +2635,12 @@ demos.phases=el=>{
         finish(editor?'体重已保存':'已保存到记录');
       };
       if(from===to||!records[to])return commit();
-      const date=dateText(daysAgo(to)), before=reading(records[to].kg,unit), after=reading(draft,unit);
-      const message=from==null?`${date} 已记录 ${before}，要改为 ${after} 吗？`
-        :`${date} 已记录 ${before}。覆盖后将改为 ${after}，同时移除 ${dateText(daysAgo(from))} 的原记录。`;
+      const compactReading=kg=>reading(kg,unit).replace(' ','\u00a0');
+      const date=dateText(daysAgo(to)), before=compactReading(records[to].kg), after=compactReading(draft);
+      const message=from!=null
+        ?`${date} 已记录 ${before}。覆盖后将改为 ${after}，同时移除 ${dateText(daysAgo(from))} 的原记录。`
+        :before===after?`${date} 已记录 ${before}，要覆盖原记录吗？`
+        :`${date} 已记录 ${before}，要改为 ${after} 吗？`;
       confirmChange(q('.qw-primary'),'覆盖体重记录？',message,'覆盖','保留原记录',commit,()=>finish(editor?'已保留原记录':'已保存到记录'));
     }
     root.onkeydown=e=>{
@@ -2496,7 +2666,7 @@ demos.phases=el=>{
       if(!b||!root.contains(b)||q('.qw-layer'))return;
       if(b.dataset.seg!=null){
         // 切换单位时保留日期输入、焦点和历史列表的滚动位置。
-        unit=b.dataset.seg==='0'?'kg':'lb';
+        unit=units[b.dataset.seg];
         root.querySelectorAll('[data-seg]').forEach(item=>item.setAttribute('aria-pressed',item===b));
         root.querySelectorAll('.qw-rec').forEach(row=>{row.firstElementChild.innerHTML=massLabel(records[row.dataset.day].kg)});
         label();return;
@@ -2719,8 +2889,8 @@ demos.phases=el=>{
     function weight(){
       const data=[[120,74],[87,74.5],[68,72.4],[49,73.2],[36,71.8],[29,72.6],[24,71.2],[20,71.9],[14,70.3],[9,70.8],[4,69.5],[0,70]];
       const points=data.filter(([n])=>n<[30,90,Infinity][span]&&(sample===0||sample===1&&!n));
-      const u=unit?'lb':'kg';
-      const controls=select('unit','体重单位',['kg','lb'],unit)+select('span','统计范围',['近 30 天','近 90 天','全部'],span);
+      const u=units[unit];
+      const controls=select('unit','体重单位',units,unit)+select('span','统计范围',['近 30 天','近 90 天','全部'],span);
       if(!points.length)return shell('体重趋势','','<div class="qw-empty">暂无体重记录</div>');
       const stamp=n=>dateText(daysAgo(n))+' '+(n?'09:41':timeOf(new Date()));
       const [lastDay,lastMass]=points.at(-1);
@@ -2738,7 +2908,18 @@ demos.phases=el=>{
         <svg class="qw-poly" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><polyline points="${marks.map(m=>m.x*10+','+m.y*1.6).join(' ')}" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         ${marks.map(m=>`<button type="button" class="qw-point" style="left:${m.x}%;top:${m.y}%" ${valueAttrs(m.date,m.value)} aria-pressed="false"></button>`).join('')}
       </div>`;
-      return shell('体重趋势',controls,summary+chart);
+      const change=(title,period)=>{
+        if(period.length<2)return '';
+        const [first,kg]=period[0],[last,end]=period.at(-1);
+        const full=daysAgo(first).getFullYear()!==new Date().getFullYear();
+        const amount=reading(Math.abs(end-kg),u);
+        const text=end===kg?'持平':Number(display(Math.abs(end-kg),u))===0?'不足 0.1 '+u:(end>kg?'增加 ':'减少 ')+amount;
+        return `<div><span class="qw-note">${title}</span><strong>${text}</strong><span class="qw-note">${dateText(daysAgo(first),full)} - ${dateText(daysAgo(last),full)}</span></div>`;
+      };
+      const count=[30,90,Infinity][span];
+      const previous=data.filter(([n])=>n>=count&&n<2*count);
+      const changes=`<div class="qw-changes">${change('本期变化',points)}${change('上期变化',previous)}</div>`;
+      return shell('体重趋势',controls,summary+chart+changes);
     }
     function draw(focus){
       const hours=fastingHours();
@@ -3042,8 +3223,9 @@ demos.phases=el=>{
     function goals(apply,active=current,origin='goals'){
       const {body,close}=panel('目标',origin);
       body.innerHTML='<div class="planGroup"></div>';
-      mountPlans(body.firstElementChild,active,(h,focus)=>{
-        if(origin!=='recordGoal'&&h>16&&!pro)return gate($(focus,body),()=>{pro=true});
+      const locked=h=>h>16&&!pro;
+      const refreshBadges=mountPlans(body.firstElementChild,active,locked,(h,focus)=>{
+        if(locked(h))return gate($(focus,body),()=>{pro=true;refreshBadges()});
         apply(h);close();
       });
     }
